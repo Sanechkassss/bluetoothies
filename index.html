@@ -2,23 +2,39 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bluetoothies</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9efff;--card:#fff;--ink:#17205a;--blue:#2f55ff;--pink:#ff5c93}
+:root{--night:#0b1030;--ink:#eef0ff;--dim:#a9b0d8;--pearl:linear-gradient(120deg,#f6d9e6,#cfd6ff 50%,#bdeee8);--line:rgba(220,226,255,.16);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:16px 16px 90px;max-width:520px;margin:auto}
-h1{font-size:30px;margin:4px 0 16px;color:var(--blue)}h2{font-size:20px;margin:0 0 10px}
-section{background:var(--card);border-radius:20px;padding:18px;margin-bottom:12px}
-input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid #c9d4ff;margin:4px 0;background:#fff;color:var(--ink)}
-button{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-img{max-width:100%;border-radius:14px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px;background:#fff}
-nav button{margin:0;font-size:13px;padding:12px 2px;background:none;border:0;color:var(--ink)}
-nav button.on{background:var(--pink);color:#fff}
-#board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#board button{aspect-ratio:1;font-size:40px;margin:0;background:var(--bg);color:var(--blue)}
+body{margin:0 auto;max-width:520px;min-height:100vh;padding:20px 18px 120px;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;background:radial-gradient(90% 50% at 0 0,#33277a 0,transparent 70%),radial-gradient(80% 50% at 100% 40%,#5a2458 0,transparent 70%),var(--night);background-attachment:fixed;background-color:var(--night)}
+header{text-align:center;margin:8px 0 26px}
+.link{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.link i{width:14px;height:14px;border-radius:50%;background:var(--pearl);box-shadow:0 0 18px #cfd6ff;animation:glow 3s ease-in-out infinite}
+.link i:last-child{animation-delay:1.5s}
+.link b{width:90px;height:1px;background:linear-gradient(90deg,#f6d9e6,transparent,#bdeee8)}
+@keyframes glow{50%{box-shadow:0 0 4px #cfd6ff;opacity:.55}}
+h1{margin:0;font:italic 500 44px/1.1 "Cormorant Garamond",serif;background:var(--pearl);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 14px;font:500 26px/1.2 "Cormorant Garamond",serif}
+section{padding:22px;margin-bottom:14px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(18px)}
+#question{font-size:32px;font-style:italic}
+p{margin:8px 0 0;color:var(--dim)}
+input,textarea,button{font:inherit;width:100%;margin:5px 0;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(5,8,30,.45);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+:focus-visible{outline:2px solid #cfd6ff;outline-offset:2px}
+button{cursor:pointer;font-weight:600}
+button:active{transform:scale(.97)}
+#enter,#send,#again{background:var(--pearl);color:var(--night);border:0;border-radius:99px}
+.st{text-align:left}
+img{display:block;max-width:100%;margin-top:8px;border-radius:20px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:496px;margin:auto;display:flex;padding:6px;border-radius:99px;border:1px solid var(--line);background:rgba(18,23,60,.82);backdrop-filter:blur(20px)}
+nav button{margin:0;padding:11px 0;font-size:13px;border:0;border-radius:99px;background:none;color:var(--dim)}
+nav button.on{background:var(--pearl);color:var(--night)}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#board button{aspect-ratio:1;margin:0;padding:0;font:500 54px "Cormorant Garamond",serif}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<h1>Bluetoothies</h1>
+<header><div class="link" aria-hidden="true"><i></i><b></b><i></i></div><h1>Bluetoothies</h1></header>
 
 <section id="login">
 <h2>Вход</h2>
