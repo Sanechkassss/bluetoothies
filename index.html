@@ -4,37 +4,42 @@
 <title>Bluetoothies</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0b1030;--ink:#eef0ff;--dim:#a9b0d8;--pearl:linear-gradient(120deg,#f6d9e6,#cfd6ff 50%,#bdeee8);--line:rgba(220,226,255,.16);color-scheme:dark}
+:root{--pink:#ff3d68;--card:#1b1a1f;--line:#34313a;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:520px;min-height:100vh;padding:20px 18px 120px;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;background:radial-gradient(90% 50% at 0 0,#33277a 0,transparent 70%),radial-gradient(80% 50% at 100% 40%,#5a2458 0,transparent 70%),var(--night);background-attachment:fixed;background-color:var(--night)}
-header{text-align:center;margin:8px 0 26px}
-.link{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.link i{width:14px;height:14px;border-radius:50%;background:var(--pearl);box-shadow:0 0 18px #cfd6ff;animation:glow 3s ease-in-out infinite}
-.link i:last-child{animation-delay:1.5s}
-.link b{width:90px;height:1px;background:linear-gradient(90deg,#f6d9e6,transparent,#bdeee8)}
-@keyframes glow{50%{box-shadow:0 0 4px #cfd6ff;opacity:.55}}
-h1{margin:0;font:italic 500 44px/1.1 "Cormorant Garamond",serif;background:var(--pearl);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{margin:0 0 14px;font:500 26px/1.2 "Cormorant Garamond",serif}
-section{padding:22px;margin-bottom:14px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(18px)}
-#question{font-size:32px;font-style:italic}
-p{margin:8px 0 0;color:var(--dim)}
-input,textarea,button{font:inherit;width:100%;margin:5px 0;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(5,8,30,.45);color:var(--ink)}
-input::placeholder,textarea::placeholder{color:var(--dim)}
-:focus-visible{outline:2px solid #cfd6ff;outline-offset:2px}
+body{margin:0 auto;max-width:900px;min-height:100vh;padding:14px 14px 100px;background:radial-gradient(70% 40% at 50% 0,#3a1322,transparent),#111014;color:#f4f1f5;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{margin:0;font-size:22px;color:var(--pink)}h2{margin:0 0 10px;font-size:18px}
+#who{font-size:13px;border:1px solid var(--pink);border-radius:14px;padding:6px 12px;text-align:right}
+#who.on{box-shadow:0 0 14px #ff3d6880}#who small{display:block;color:#aaa}#who.on small{color:#6ee7a0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+input,textarea,select,button{font:inherit;width:100%;margin:4px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#111014;color:inherit}
 button{cursor:pointer;font-weight:600}
-button:active{transform:scale(.97)}
-#enter,#send,#again{background:var(--pearl);color:var(--night);border:0;border-radius:99px}
-.st{text-align:left}
-img{display:block;max-width:100%;margin-top:8px;border-radius:20px}
-nav{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:496px;margin:auto;display:flex;padding:6px;border-radius:99px;border:1px solid var(--line);background:rgba(18,23,60,.82);backdrop-filter:blur(20px)}
-nav button{margin:0;padding:11px 0;font-size:13px;border:0;border-radius:99px;background:none;color:var(--dim)}
-nav button.on{background:var(--pearl);color:var(--night)}
-#board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-#board button{aspect-ratio:1;margin:0;padding:0;font:500 54px "Cormorant Garamond",serif}
+#enter,#send,#again,#add,#guessBtn,#ready,.main{background:var(--pink);border-color:var(--pink);box-shadow:0 0 16px #ff3d6855}
+.hero{text-align:center}.hero svg{width:220px;max-width:80%;filter:drop-shadow(0 0 10px #ff3d68)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+img{max-width:100%;border-radius:14px}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}
+#board button{aspect-ratio:1;font-size:36px;color:var(--pink);margin:0}
+canvas{width:100%;max-width:500px;display:block;margin:8px auto;background:#fff;border-radius:14px;touch-action:none}
+.item{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.item input{width:22px;height:22px;accent-color:var(--pink);flex:none}.item span{flex:1}.item.done span{text-decoration:line-through;color:#888}
+.item button{width:auto;border:0;background:none;color:#888}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#17161b;border-top:1px solid var(--line);padding:6px}
+nav button{margin:0;font-size:12px;padding:10px 0;border:0;background:none;color:#999}nav button.on{color:var(--pink)}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h1{display:flex;align-items:center;gap:8px}.logo{width:52px}
+.hero svg{width:280px;max-width:100%;overflow:visible}
+.float,.beat,.fly,.tw{transform-box:fill-box;transform-origin:center}
+.float{animation:float 4s ease-in-out infinite}.beat{animation:beat 2s ease-in-out infinite}.fly{animation:fly 2.8s ease-in-out infinite}.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes beat{15%{transform:scale(1.04)}30%{transform:scale(1)}45%{transform:scale(1.025)}}
+@keyframes fly{50%{transform:translateY(-10px) scale(1.2)}}@keyframes tw{50%{opacity:.2;transform:scale(.5)}}
+button{transition:transform .18s cubic-bezier(.3,1.8,.5,1),filter .2s,color .25s,box-shadow .25s}
+button:hover{filter:brightness(1.15)}button:active{transform:scale(.93)}
+nav button.on{transform:translateY(-3px)}
+[data-tab]{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="link" aria-hidden="true"><i></i><b></b><i></i></div><h1>Bluetoothies</h1></header>
+<header><h1><svg class="logo float" viewBox="0 0 170 112" aria-hidden="true"><path fill="#fff" stroke="#ffd0da" stroke-width="2" d="M8 92C2 80 10 72 14 62C14 24 30 4 52 4s40 22 40 58c0 20 4 32-8 38-14 8-44 8-58 2-10 4-22 2-18-8z"/><g fill="none" stroke="#2a2230" stroke-width="4" stroke-linecap="round"><path d="M31 41q6-7 12 0M59 41q6-7 12 0M46 51q5 5 10 0"/></g><g fill="#ff7b9b" opacity=".75"><ellipse cx="29" cy="52" rx="7" ry="4"/><ellipse cx="73" cy="52" rx="7" ry="4"/></g><g transform="translate(70 4)"><path fill="#4a4453" stroke="#8a8196" stroke-width="2" d="M8 92C2 80 10 72 14 62C14 24 30 4 52 4s40 22 40 58c0 20 4 32-8 38-14 8-44 8-58 2-10 4-22 2-18-8z"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M31 41q6-7 12 0M59 41q6-7 12 0M46 51q5 5 10 0"/></g><g fill="#ff7b9b" opacity=".75"><ellipse cx="29" cy="52" rx="7" ry="4"/><ellipse cx="73" cy="52" rx="7" ry="4"/></g></g></svg>Bluetoothies</h1><div id="who" hidden></div></header>
 
 <section id="login">
 <h2>Вход</h2>
@@ -45,16 +50,21 @@ nav button.on{background:var(--pearl);color:var(--night)}
 </section>
 
 <main id="app" hidden>
-<div data-tab="q">
+<section class="hero" data-tab="h"><svg viewBox="0 0 220 190" aria-hidden="true"><path class="beat" fill="none" stroke="#ff3d68" stroke-width="5" d="M110 180C-45 95 25-5 110 45c85-50 155 50 0 135z"/><g class="float"><g transform="translate(46 44) rotate(-9 52 60)"><path fill="#fff" stroke="#ffd0da" stroke-width="2" d="M8 92C2 80 10 72 14 62C14 24 30 4 52 4s40 22 40 58c0 20 4 32-8 38-14 8-44 8-58 2-10 4-22 2-18-8z"/><g fill="none" stroke="#2a2230" stroke-width="4" stroke-linecap="round"><path d="M31 41q6-7 12 0M59 41q6-7 12 0M46 51q5 5 10 0"/></g><g fill="#ff7b9b" opacity=".75"><ellipse cx="29" cy="52" rx="7" ry="4"/><ellipse cx="73" cy="52" rx="7" ry="4"/></g></g><g transform="translate(112 48) rotate(9 52 60)"><path fill="#4a4453" stroke="#8a8196" stroke-width="2" d="M8 92C2 80 10 72 14 62C14 24 30 4 52 4s40 22 40 58c0 20 4 32-8 38-14 8-44 8-58 2-10 4-22 2-18-8z"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M31 41q6-7 12 0M59 41q6-7 12 0M46 51q5 5 10 0"/></g><g fill="#ff7b9b" opacity=".75"><ellipse cx="29" cy="52" rx="7" ry="4"/><ellipse cx="73" cy="52" rx="7" ry="4"/></g></g><g transform="translate(108 112) rotate(-4)"><rect x="-27" y="-17" width="54" height="36" rx="7" fill="#17151b" stroke="#ff3d68" stroke-width="2"/><path transform="translate(0 4)" fill="#ff3d68" d="M0 8C-12 0-11-12-4-12q4 0 4 5 0-5 4-5C11-12 12 0 0 8z"/></g><ellipse cx="80" cy="119" rx="11" ry="8" fill="#fff"/><ellipse cx="137" cy="117" rx="11" ry="8" fill="#4a4453"/></g><g transform="translate(110 26) scale(1.4)"><path class="fly" style="animation-delay:0s" fill="#ff3d68" d="M0 8C-12 0-11-12-4-12q4 0 4 5 0-5 4-5C11-12 12 0 0 8z"/></g><g transform="translate(28 82) scale(0.9)"><path class="fly" style="animation-delay:0.8s" fill="#ff3d68" d="M0 8C-12 0-11-12-4-12q4 0 4 5 0-5 4-5C11-12 12 0 0 8z"/></g><g transform="translate(196 100) scale(1)"><path class="fly" style="animation-delay:1.6s" fill="#ff3d68" d="M0 8C-12 0-11-12-4-12q4 0 4 5 0-5 4-5C11-12 12 0 0 8z"/></g><path class="tw" style="animation-delay:0s" transform="translate(30 34)" fill="#fff" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7z"/><path class="tw" style="animation-delay:0.7s" transform="translate(190 40)" fill="#fff" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7z"/><path class="tw" style="animation-delay:1.4s" transform="translate(204 142)" fill="#fff" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7z"/><path class="tw" style="animation-delay:2s" transform="translate(20 140)" fill="#fff" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7z"/></svg><h2>Наш уютный мир вдвоём</h2><div class="row"><button class="main" data-go="g">Играть вместе</button><button data-go="l">Наш список</button></div></section>
+<div data-tab="q" hidden>
 <section><h2 id="question"></h2>
 <textarea id="answer" rows="3" maxlength="500" placeholder="Твой ответ"></textarea>
 <button id="send">Ответить</button></section>
 <section><h2>Ответ половинки</h2><p id="their"></p></section>
 </div>
 
-<div data-tab="g" hidden><section><h2 id="turn"></h2><div id="board"></div><button id="again">Новая игра</button></section></div>
+<div data-tab="g" hidden><section><h2 id="turn"></h2><div id="board"></div><button id="again">Новая игра</button></section>
+<section><h2>Угадай рисунок</h2><p>Выбери режим, и ты рисуешь:</p>
+<div class="row"><button data-mode="Обычный">Обычный</button><button data-mode="На время">На время, 30 с</button><button data-mode="Без слов">Без слов</button><button data-mode="Наше">Наше ❤️</button></div>
+<p id="info"></p><button id="ready" hidden>Начать угадывать</button><canvas id="cv" width="600" height="600" hidden></canvas>
+<div id="guessBox" hidden><input id="guess" placeholder="Что это?"><button id="guessBtn">Угадать</button></div></section></div>
 
-<div data-tab="s" hidden>
+<div data-tab="h">
 <section><h2>У половинки сейчас</h2><p id="partner">Пока нет статуса</p></section>
 <section><h2>Что у тебя?</h2>
 <input id="name" maxlength="20" placeholder="Твоё имя">
@@ -62,12 +72,14 @@ nav button.on{background:var(--pearl);color:var(--night)}
 <p id="mine"></p></section>
 </div>
 
+<div data-tab="l" hidden><section><h2>Наш список</h2><select id="cat"><option>Куда поехать</option><option>Что попробовать</option><option>Что сделать вместе</option><option>Фильмы</option><option>Места</option></select><input id="item" maxlength="100" placeholder="Новое желание"><button id="add">Добавить</button><div id="list"></div></section></div>
+
 <div data-tab="p" hidden>
 <section><h2>Фото от половинки</h2><img id="theirPhoto" alt="" hidden><p id="noPhoto">Пока нет фото</p></section>
 <section><h2>Твоё фото дня</h2><input id="file" type="file" accept="image/*"><img id="myPhoto" alt="" hidden></section>
 </div>
 
-<nav><button data-go="q" class="on">Вопрос</button><button data-go="g">Игра</button><button data-go="s">Статус</button><button data-go="p">Фото</button></nav>
+<nav><button data-go="h" class=on>🏠<br>Главная</button><button data-go="g">🎮<br>Игры</button><button data-go="l">📝<br>Список</button><button data-go="q">💬<br>Вопрос</button><button data-go="p">📷<br>Фото</button></nav>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -142,6 +154,63 @@ function start() {
       } catch { fail(); }
     };
 
+    // кто в сети
+    let pName = "Половинка", pOn = false, conn;
+    const who = () => { $("who").hidden = false; $("who").className = pOn ? "on" : ""; $("who").innerHTML = "<b></b><small></small>";
+      $("who").firstChild.textContent = pName + " ❤️"; $("who").lastChild.textContent = pOn ? "● в сети" : "не в сети"; };
+    const enter = () => { if (document.hidden) return; conn = root.child("online/" + me).push(); conn.onDisconnect().remove(); conn.set(true); };
+    firebase.database().ref(".info/connected").on("value", s => { if (s.val()) enter(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) conn?.remove(); else enter(); });
+    root.child("online").on("value", s => { pOn = !!other(s.val()); who(); });
+    root.child("status").on("value", s => { pName = other(s.val())?.name || "Половинка"; who(); });
+
+    // общий список
+    $("add").onclick = () => { const t = $("item").value.trim(); if (!t) return; root.child("list").push({ t, c: $("cat").value, done: false }).catch(fail); $("item").value = ""; };
+    root.child("list").on("value", s => {
+      $("list").textContent = "";
+      Object.entries(s.val() || {}).sort((a, b) => a[1].c.localeCompare(b[1].c)).forEach(([id, it]) => {
+        const row = document.createElement("div"); row.className = "item" + (it.done ? " done" : "");
+        row.innerHTML = "<input type=checkbox><span></span><button>✕</button>";
+        const [box, text, del] = row.children; box.checked = it.done; text.textContent = `${it.c}: ${it.t}`;
+        box.onchange = () => root.child(`list/${id}/done`).set(box.checked).catch(fail);
+        del.onclick = () => root.child("list/" + id).remove().catch(fail);
+        $("list").append(row);
+      });
+    });
+
+    // угадай рисунок
+    const WORDS = ["кот","дом","пицца","зонт","самолёт","солнце","рыба","велосипед","цветок","торт"];
+    const OURS = ["поцелуй","объятия","свидание","поезд","подарок","сердце","телефон","кольцо"];
+    const ref = root.child("draw"), cv = $("cv"), ctx = cv.getContext("2d");
+    let d = null, line = null;
+    const norm = t => t.trim().toLowerCase().replaceAll("ё", "е");
+    const seg = pts => { ctx.lineWidth = 7; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+    const left = () => d?.start ? Math.max(0, 30 - Math.floor((Date.now() - d.start) / 1000)) : 30;
+    const paint = () => {
+      if (!d) return;
+      const mine = d.by === me, timed = d.mode === "На время", wait = timed && !mine && !d.start;
+      const over = d.done || (timed && d.start && left() === 0);
+      cv.hidden = wait; $("ready").hidden = !wait || !!d.done; $("guessBox").hidden = mine || wait || !!over;
+      $("info").textContent = d.done ? `Угадано: ${d.word} 🎉` : over ? `Время вышло. Это было: ${d.word}` :
+        (mine ? `Нарисуй: ${d.word}.` : "Угадай рисунок!") + (d.mode === "Без слов" ? " Без букв и цифр!" : "") +
+        (timed && d.start ? ` Осталось ${left()} с` : "") + (d.last ? ` Последняя попытка: ${d.last}` : "");
+    };
+    ref.on("value", s => { d = s.val(); if (!d) return; ctx.clearRect(0, 0, 600, 600); Object.values(d.lines || {}).forEach(seg); paint(); });
+    setInterval(() => { if (d?.mode === "На время") paint(); }, 500);
+    document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+      const pool = b.dataset.mode === "Наше" ? OURS : WORDS;
+      ref.set({ by: me, mode: b.dataset.mode, word: pool[Math.floor(Math.random() * pool.length)] }).catch(fail);
+    });
+    $("ready").onclick = () => ref.child("start").set(Date.now()).catch(fail);
+    $("guessBtn").onclick = () => {
+      const g = $("guess").value.trim(); if (!g || !d || (d.mode === "На время" && left() === 0)) return;
+      ref.update(norm(g) === norm(d.word) ? { done: true } : { last: g }).catch(fail); $("guess").value = "";
+    };
+    const point = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 600 / r.width), Math.round((e.clientY - r.top) * 600 / r.height)]; };
+    cv.onpointerdown = e => { if (d?.by !== me || d.done) return; cv.setPointerCapture(e.pointerId); line = [point(e)]; };
+    cv.onpointermove = e => { if (!line) return; line.push(point(e)); seg(line.slice(-2)); };
+    cv.onpointerup = cv.onpointercancel = () => { if (line?.length > 1) ref.child("lines").push(line).catch(fail); line = null; };
+
     const WINS = ["012","345","678","036","147","258","048","246"];
     const winner = b => WINS.map(w => [...w].map(i => b[i]).join("")).find(l => l === "XXX" || l === "OOO")?.[0];
     const turnOf = b => b.split("X").length === b.split("O").length ? "X" : "O";
@@ -168,7 +237,7 @@ function start() {
 
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-tab]").forEach(t => t.hidden = t.dataset.tab !== b.dataset.go);
-    document.querySelectorAll("[data-go]").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-go]").forEach(x => x.classList.toggle("on", x.dataset.go === b.dataset.go));
   });
 }
 </script>
