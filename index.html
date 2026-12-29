@@ -62,6 +62,7 @@ nav button.on{transform:translateY(-3px)}
 <section><h2>Угадай рисунок</h2><p>Выбери режим, и ты рисуешь:</p>
 <div class="row"><button data-mode="Обычный">Обычный</button><button data-mode="На время">На время, 30 с</button><button data-mode="Без слов">Без слов</button><button data-mode="Наше">Наше ❤️</button></div>
 <p id="info"></p><button id="ready" hidden>Начать угадывать</button><canvas id="cv" width="600" height="600" hidden></canvas>
+<div id="tools" class="row" hidden><button id="eraser">🧽 Ластик</button><button id="clear">🗑 Стереть всё</button></div>
 <div id="guessBox" hidden><input id="guess" placeholder="Что это?"><button id="guessBtn">Угадать</button></div></section></div>
 
 <div data-tab="h">
@@ -96,7 +97,7 @@ const firebaseConfig = {
 };
 
 const $ = id => document.getElementById(id);
-const QUESTIONS = ["Что сегодня заставило тебя улыбнуться?","Какое наше воспоминание ты вспоминаешь чаще всего?","Что сделаем в первый час после встречи?","Какая песня напоминает тебе обо мне?","Чего тебе сейчас не хватает?","Куда бы мы поехали вдвоём?","За что ты себя сегодня похвалишь?","Что во мне тебя удивило?","Какой у нас будет идеальный выходной?","Чему ты хочешь научиться вместе?"];
+const QUESTIONS = "Что сегодня заставило тебя улыбнуться?|Какое наше воспоминание ты вспоминаешь чаще всего?|Что сделаем в первый час после встречи?|Какая песня напоминает тебе обо мне?|Чего тебе сейчас не хватает?|Куда бы мы поехали вдвоём?|За что ты себя сегодня похвалишь?|Что во мне тебя удивило?|Какой у нас будет идеальный выходной?|Чему ты хочешь научиться вместе?|Что ты подумал(а) обо мне в первый раз?|Когда ты понял(а), что я тебе нравлюсь?|Какая моя привычка кажется тебе милой?|Что тебя сегодня расстроило?|Как тебя лучше поддержать, когда грустно?|Какой фильм посмотрим вместе следующим?|Что приготовим на первом общем ужине?|Каким ты видишь наш дом?|Какого питомца мы заведём?|О чём ты мечтаешь в этом году?|Что в наших разговорах ты любишь больше всего?|Какой комплимент тебе хочется услышать?|Чем ты гордишься во мне?|Что ты хочешь, чтобы я знал(а) о твоём детстве?|Какой запах напоминает тебе о доме?|Что бы ты сделал(а), будь у нас один день вместе прямо сейчас?|Какое прозвище мне подходит?|Что тебя во мне смешит?|Чего ты боишься в отношениях на расстоянии?|Что помогает тебе чувствовать меня рядом?|Какую традицию нам завести?|Какой подарок запомнился тебе больше всего?|Что нового ты узнал(а) за последнюю неделю?|Какая у тебя сейчас любимая песня?|Куда пойдём на следующем свидании?|За что ты мне благодарен(на)?|Что ты скажешь нам через пять лет?|Какое блюдо ты готов(а) есть каждый день?|Что тебя вдохновляет?|Какой момент дня тебе хочется разделить со мной?".split("|");
 
 if (firebaseConfig.apiKey === "ВСТАВЬ") {
   $("err").textContent = "Сначала вставь firebaseConfig в index.html";
@@ -117,7 +118,7 @@ function start() {
     if (!user || me) return;
     me = user.uid;
     $("login").hidden = true; $("app").hidden = false;
-    const other = obj => Object.entries(obj || {}).find(([id]) => id !== me)?.[1];
+    const other = obj => Object.entries(obj || {}).filter(([id]) => id !== me).map(x => x[1]).sort((a, b) => (b?.at || 0) - (a?.at || 0))[0];
 
     $("question").textContent = QUESTIONS[Math.floor(Date.parse(day) / 864e5) % QUESTIONS.length];
     root.child("answers/" + day).on("value", s => {
@@ -158,11 +159,19 @@ function start() {
     let pName = "Половинка", pOn = false, conn;
     const who = () => { $("who").hidden = false; $("who").className = pOn ? "on" : ""; $("who").innerHTML = "<b></b><small></small>";
       $("who").firstChild.textContent = pName + " ❤️"; $("who").lastChild.textContent = pOn ? "● в сети" : "не в сети"; };
-    const enter = () => { if (document.hidden) return; conn = root.child("online/" + me).push(); conn.onDisconnect().remove(); conn.set(true); };
+    const enter = () => { if (document.hidden) return; conn?.remove(); conn = root.child("online/" + me).push(); conn.onDisconnect().remove(); conn.set(true); };
     firebase.database().ref(".info/connected").on("value", s => { if (s.val()) enter(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) conn?.remove(); else enter(); });
     root.child("online").on("value", s => { pOn = !!other(s.val()); who(); });
     root.child("status").on("value", s => { pName = other(s.val())?.name || "Половинка"; who(); });
+
+    // имя сохраняется сразу
+    $("name").onchange = async () => {
+      try {
+        const r = root.child("status/" + me), old = (await r.get()).val();
+        await r.set({ text: "Привет 👋", at: Date.now(), tz: new Date().getTimezoneOffset(), ...old, name: $("name").value.trim() });
+      } catch { fail(); }
+    };
 
     // общий список
     $("add").onclick = () => { const t = $("item").value.trim(); if (!t) return; root.child("list").push({ t, c: $("cat").value, done: false }).catch(fail); $("item").value = ""; };
@@ -179,23 +188,25 @@ function start() {
     });
 
     // угадай рисунок
-    const WORDS = ["кот","дом","пицца","зонт","самолёт","солнце","рыба","велосипед","цветок","торт"];
-    const OURS = ["поцелуй","объятия","свидание","поезд","подарок","сердце","телефон","кольцо"];
+    const WORDS = ["кот","собака","рыба","слон","жираф","пингвин","черепаха","бабочка","улитка","осьминог","ёж","заяц","сова","крокодил","паук","дом","замок","мост","маяк","палатка","пицца","торт","мороженое","бургер","суши","арбуз","банан","клубника","пончик","кофе","яблоко","ананас","морковь","блины","зонт","очки","часы","ключ","лампа","книга","гитара","фотоаппарат","наушники","телефон","чемодан","свеча","ножницы","зубная щётка","кровать","диван","холодильник","чайник","самолёт","велосипед","машина","поезд","корабль","ракета","воздушный шар","самокат","солнце","луна","радуга","облако","гора","вулкан","остров","дерево","кактус","цветок","снеговик","ёлка","водопад","молния","корона","пират","русалка","дракон","единорог","привидение","робот","инопланетянин","принцесса","футбол","рыбалка","качели","фейерверк","подарок"];
+    const OURS = ["поцелуй","объятия","первое свидание","поезд друг к другу","кольцо","свадьба","наш будущий дом","наш питомец","видеозвонок","ужин при свечах","прогулка за руку","встреча в аэропорту","письмо любви","завтрак в постель","танец вдвоём","пикник","кино вдвоём","спящая половинка","букет","расстояние","сердечное сообщение","путешествие вдвоём","тёплый плед","мы через 50 лет"];
     const ref = root.child("draw"), cv = $("cv"), ctx = cv.getContext("2d");
     let d = null, line = null;
     const norm = t => t.trim().toLowerCase().replaceAll("ё", "е");
-    const seg = pts => { ctx.lineWidth = 7; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
-    const left = () => d?.start ? Math.max(0, 30 - Math.floor((Date.now() - d.start) / 1000)) : 30;
+    let erasing = false;
+    const seg = (pts, er) => { ctx.strokeStyle = er ? "#fff" : "#000"; ctx.lineWidth = er ? 36 : 7; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+    let skew = 0; firebase.database().ref(".info/serverTimeOffset").on("value", s => skew = s.val() || 0);
+    const left = () => d?.start ? Math.max(0, 30 - Math.floor((Date.now() + skew - d.start) / 1000)) : 30;
     const paint = () => {
       if (!d) return;
-      const mine = d.by === me, timed = d.mode === "На время", wait = timed && !mine && !d.start;
+      const mine = d.by === me, timed = d.mode === "На время", wait = false;
       const over = d.done || (timed && d.start && left() === 0);
-      cv.hidden = wait; $("ready").hidden = !wait || !!d.done; $("guessBox").hidden = mine || wait || !!over;
+      $("tools").hidden = !mine || !!over; cv.hidden = wait; $("ready").hidden = !wait || !!d.done; $("guessBox").hidden = mine || wait || !!over;
       $("info").textContent = d.done ? `Угадано: ${d.word} 🎉` : over ? `Время вышло. Это было: ${d.word}` :
         (mine ? `Нарисуй: ${d.word}.` : "Угадай рисунок!") + (d.mode === "Без слов" ? " Без букв и цифр!" : "") +
         (timed && d.start ? ` Осталось ${left()} с` : "") + (d.last ? ` Последняя попытка: ${d.last}` : "");
     };
-    ref.on("value", s => { d = s.val(); if (!d) return; ctx.clearRect(0, 0, 600, 600); Object.values(d.lines || {}).forEach(seg); paint(); });
+    ref.on("value", s => { d = s.val(); if (!d) return; ctx.clearRect(0, 0, 600, 600); Object.values(d.lines || {}).forEach(l => l[0][0] < 0 ? seg(l.slice(1), true) : seg(l)); paint(); });
     setInterval(() => { if (d?.mode === "На время") paint(); }, 500);
     document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
       const pool = b.dataset.mode === "Наше" ? OURS : WORDS;
@@ -207,9 +218,17 @@ function start() {
       ref.update(norm(g) === norm(d.word) ? { done: true } : { last: g }).catch(fail); $("guess").value = "";
     };
     const point = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 600 / r.width), Math.round((e.clientY - r.top) * 600 / r.height)]; };
-    cv.onpointerdown = e => { if (d?.by !== me || d.done) return; cv.setPointerCapture(e.pointerId); line = [point(e)]; };
-    cv.onpointermove = e => { if (!line) return; line.push(point(e)); seg(line.slice(-2)); };
-    cv.onpointerup = cv.onpointercancel = () => { if (line?.length > 1) ref.child("lines").push(line).catch(fail); line = null; };
+    $("eraser").onclick = () => { erasing = !erasing; $("eraser").textContent = erasing ? "✏️ Карандаш" : "🧽 Ластик"; };
+    $("clear").onclick = () => ref.child("lines").remove().catch(fail);
+    let lineRef, sent = 0;
+    const send = () => { sent = Date.now(); lineRef.set(line).catch(fail); };
+    cv.onpointerdown = e => {
+      if (d?.by !== me || d.done || (d.mode === "На время" && d.start && left() === 0)) return;
+      cv.setPointerCapture(e.pointerId); line = erasing ? [[-1, -1], point(e)] : [point(e)]; lineRef = ref.child("lines").push();
+      if (d.mode === "На время" && !d.start) ref.child("start").set(firebase.database.ServerValue.TIMESTAMP);
+    };
+    cv.onpointermove = e => { if (!line) return; line.push(point(e)); seg(line.slice(-2), erasing); if (Date.now() - sent > 150) send(); };
+    cv.onpointerup = cv.onpointercancel = () => { if (line?.length > 1) send(); line = null; };
 
     const WINS = ["012","345","678","036","147","258","048","246"];
     const winner = b => WINS.map(w => [...w].map(i => b[i]).join("")).find(l => l === "XXX" || l === "OOO")?.[0];
